@@ -20,13 +20,14 @@
     4. Save to database backend as filerecord. Following attributes are to be stored:
 
 ```
-    S3FilesDAO.insertNewFileRecord(file,callback);
-    // file is in the following format
+    // Controller for handling upload of file to S3 (includes updating the S3 tracking DB)
+    GeoUploadController.prototype.uploadToS3(fileData,userGoogleID,callback);
+
+    // fileData supplied comes in the following format and must contain the following information
     {
         layerTitle
         layerFileName
-        googleUserID
-        amazonID
+        layerType
     }
 ```
 1. Client: Receives endpoint containing the following
