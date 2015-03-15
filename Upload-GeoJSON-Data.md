@@ -55,7 +55,8 @@
         success: true,
         url: <url of the geojson file,
         layerTitle: <title of layer as supplied just now>
-        layerType: <type of layer as supplied just now> 
+        layerType: <type of layer as supplied just now>
+        rawContent: fileData
     }
 ```
 1. Client: use this endpoint to now load your data, it will be passed as a json that is now stored on AWS S3
