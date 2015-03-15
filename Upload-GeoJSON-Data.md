@@ -11,10 +11,29 @@
     2. Generate uuid
     3. Store file on s3 (named as uuid + ".json"). Public URL given as endpoint. Returns a json object called url
 ```
-    //on err: callback(false,errorMessage, errorStack);
-    //on success: callback(true,publicURL);
+    //on err: callback(false,package);
+    //{
+		error: true,
+		err: errStack,
+		rawContent: fileData
+      }
+    //on success: callback(true,package);
+    //{
+		success: true,
+		url: publicEndpoint,
+		layerTitle: fileData.layerTitle,
+		layerType: fileData.layerType,
+		rawContent: fileData
+	}
+    //data input supplied
+    //{
+		layerFileName
+		layerTitle
+		layerType: 'polygon'
+      }
     //method to call
-    S3Services.upload(uuid,filename,callback);
+    GeoUploadController.uploadToS3(fileData,userGoogleID,callback)
+    //
 ```
 
     4. Save to database backend as filerecord. Following attributes are to be stored:
